@@ -16,13 +16,19 @@ public class Main extends JFrame {
 
         MenuPanel menu = new MenuPanel(this);
         DifficultyPanel difficulty = new DifficultyPanel(this);
+	LeaderBrd ldrBrd = new LeaderBrd(this);
 	easyLevels easylvl = new easyLevels(this);
+	mediumLevels mediumlvl = new mediumLevels(this);
+	Settings settings = new Settings(this);
 
         container.add(menu, "menu");
         container.add(difficulty, "difficulty");
 	container.add(easylvl, "easylvl");
+	container.add(mediumlvl, "mediumlvl");
+	container.add(ldrBrd, "ldrBrd");
+	container.add(settings, "settings");
 
-	gamePanel = new GamePanel();
+	gamePanel = new GamePanel(this);
 	container.add(gamePanel, "game");
 
         add(container);

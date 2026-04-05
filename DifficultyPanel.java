@@ -1,4 +1,5 @@
 import javax.swing.*;
+import java.awt.*;
 
 public class DifficultyPanel extends JPanel {
     public DifficultyPanel(Main frame) {
@@ -16,12 +17,26 @@ public class DifficultyPanel extends JPanel {
         JButton hard = new JButton(hDif);
 	hard.setBounds(580, 250, 160, 160);
 
-	JButton back = new JButton("Back to Menu");
-	back.setBounds(0,0,150,50);
+	ImageIcon ricon = new ImageIcon("Images/back.png");
+	Image sricon = ricon.getImage().getScaledInstance(100,100, Image.SCALE_SMOOTH);
+	ImageIcon bck = new ImageIcon(sricon);
+
+	JButton back = new JButton(bck);
+	back.setToolTipText("Return to Menu");
+	back.setBounds(20,20,100,100);
+	back.setBorderPainted(false);
+        back.setFocusPainted(false);
+        back.setContentAreaFilled(false);
 
         easy.addActionListener(e -> {
 		frame.gamePanel.startGame(0);
-		frame.showScreen("game");
+		frame.showScreen("easylvl");
+		frame.gamePanel.requestFocusInWindow();
+        });
+
+	medium.addActionListener(e -> {
+		frame.gamePanel.startGame(0);
+		frame.showScreen("mediumlvl");
 		frame.gamePanel.requestFocusInWindow();
         });
 

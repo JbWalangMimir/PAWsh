@@ -32,11 +32,11 @@ public class MenuPanel extends JPanel {
         });
 
 	leaderboardButton.addActionListener(e -> {
-            frame.showScreen("difficulty");
+            frame.showScreen("ldrBrd");
         });
 	
 	settingsButton.addActionListener(e -> {
-            frame.showScreen("difficulty");
+            frame.showScreen("settings");
         });
 
 	quitButton.addActionListener(e -> {
